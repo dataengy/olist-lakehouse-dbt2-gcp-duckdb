@@ -14,7 +14,7 @@ flowchart LR
     src[/"Olist dataset"/] --> st[("Files on GCP<br/>storage open")]
     st --> dk["DuckDB<br/>host open"]
     dbt["dbt 2.0<br/>models of the shared core"] -->|"runs SQL in"| dk
-    dk --> out[("Marts<br/>storage open")]
+    dk --> out[("Raw, core, marts<br/>storage open")]
 ```
 
 ## C4 level 2 — containers
@@ -68,9 +68,11 @@ C4Deployment
 
 ## Open points
 
-- Which dbt is meant. On 2026-12-25 the `dbt-core` package has 2.0 only as a release candidate, while the dbt documentation lists v2 with DuckDB as generally available for the command line (parent question 16).
-- Whether the dbt package of the core builds under dbt 2.0: the core pins `dbt-core` below 2 and is tested only there.
+- Which package of dbt v2: `dbt`, with a proprietary licence and free to use, or `dbt-oss`, Apache-2.0. Both are final on PyPI on 2027-01-01; only the name `dbt-core` still has release candidates. Default: `dbt-oss` (parent question 16).
+- Whether the dbt package of the core builds under dbt v2: *not verified*. The core caps `dbt-core` below 2 for its own tests only; that does not bind a consumer.
 - Which GCP service runs the job, and where the files and the result live (parent question 16).
+- How DuckDB reads the source files on GCP: directly from Cloud Storage, which needs an extension and credentials, or from a copy or a mount next to the job.
+- What the run page links to: the job stops after the build, so there may be no service with a URL.
 - How this setup differs from the gcp setup for a reader who compares them (parent question 16).
 - Orchestration, serving, semantic layer and BI: the README names none.
 - The region and the spending ceiling.
