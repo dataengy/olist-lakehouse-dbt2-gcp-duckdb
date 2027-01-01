@@ -57,7 +57,7 @@ As the owner, I want one command that removes the deployment, and the cost drive
 
 ## Open questions
 
-- [NEEDS CLARIFICATION: Which dbt is meant. On 2026-12-25 the `dbt-core` package has 2.0 only as a release candidate, while the dbt documentation lists v2 with DuckDB as generally available for the command line (parent question 16).]
+- [NEEDS CLARIFICATION: Which dbt is meant. On 2026-12-25 the `dbt-core` package has 2.0 only as a release candidate, while the dbt documentation lists v2 with DuckDB as generally available for the command line (parent question 16). Rechecked on 2027-01-01: `dbt` 2.0.20 (proprietary licence) and `dbt-oss` 2.0.15 (Apache-2.0) are final on PyPI; only the name `dbt-core` still has release candidates.]
 - [NEEDS CLARIFICATION: Whether the dbt package of the core builds under dbt 2.0: the core pins `dbt-core` below 2 and is tested only there.]
 - [NEEDS CLARIFICATION: Which GCP service runs the job, and where the files and the result live (parent question 16).]
 - [NEEDS CLARIFICATION: How this setup differs from the gcp setup for a reader who compares them (parent question 16).]
