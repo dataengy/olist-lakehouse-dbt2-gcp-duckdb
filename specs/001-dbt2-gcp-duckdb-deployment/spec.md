@@ -57,12 +57,15 @@ As the owner, I want one command that removes the deployment, and the cost drive
 
 ## Open questions
 
-- [NEEDS CLARIFICATION: Which dbt is meant. On 2026-12-25 the `dbt-core` package has 2.0 only as a release candidate, while the dbt documentation lists v2 with DuckDB as generally available for the command line (parent question 16).]
-- [NEEDS CLARIFICATION: Whether the dbt package of the core builds under dbt 2.0: the core pins `dbt-core` below 2 and is tested only there.]
+- [NEEDS CLARIFICATION: Which package of dbt v2: `dbt`, with a proprietary licence and free to use, or `dbt-oss`, Apache-2.0. Both are final on PyPI on 2027-01-01; only the name `dbt-core` still has release candidates. Default: `dbt-oss` (parent question 16).]
+- [NEEDS CLARIFICATION: Whether the dbt package of the core builds under dbt v2: *not verified*. The core caps `dbt-core` below 2 for its own tests only; that does not bind a consumer.]
 - [NEEDS CLARIFICATION: Which GCP service runs the job, and where the files and the result live (parent question 16).]
+- [NEEDS CLARIFICATION: How DuckDB reads the source files on GCP: directly from Cloud Storage, which needs an extension and credentials, or from a copy or a mount next to the job.]
+- [NEEDS CLARIFICATION: What the run page links to: the job stops after the build, so there may be no service with a URL.]
 - [NEEDS CLARIFICATION: How this setup differs from the gcp setup for a reader who compares them (parent question 16).]
 - [NEEDS CLARIFICATION: Orchestration, serving, semantic layer and BI: the README names none.]
 - [NEEDS CLARIFICATION: The region and the spending ceiling.]
+- [NEEDS CLARIFICATION: Contracts of the served marts. FR-004 needs them; the core covers only the raw tables (parent question 17).]
 
 ## Done when
 

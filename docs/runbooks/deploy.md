@@ -16,6 +16,7 @@ Target picture: [architecture](../architecture.md). Requirements: [spec 001](../
 
 - A Google Cloud project with billing enabled.
 - The `gcloud` command-line tool.
+- The nine CSV files of the Olist dataset in a folder outside the repository.
 - `make` and `just`.
 
 ## Configuration (planned)
